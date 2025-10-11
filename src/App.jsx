@@ -3,6 +3,7 @@ import {
   Routes,
   Route,
 } from 'react-router-dom';
+import { AuthProvider } from './contexts/AuthContext.jsx';
 
 import AdminDashboard from './pages/admin/AdminDashboard.jsx';
 import StudentDashboard from './pages/student/StudentDashboard.jsx';
@@ -22,26 +23,28 @@ import Register from './pages/auth/Register.jsx';
 
 export default function App() {
   return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<Entry />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        {/* Admin Pages */}
-        <Route path="/admin/adminDashboard" element={<AdminDashboard />} />
-        <Route path="/admin/resources" element={<Resources />} />
-        <Route path="/admin/exams" element={<Exams />} />
-        <Route path="/admin/questions" element={<QuestionsModeration />} />
-        <Route path="/admin/students" element={<Students />} />
-        {/* Student Pages */}
-        <Route path="/student/studentDashboard" element={<StudentDashboard />} />
-        <Route path="/student/content" element={<Content />} />
-        <Route path="/student/exams" element={<StudentExams />} />
-        <Route path="/student/blogs" element={<StudentBlogs />} />
-        <Route path="/student/results" element={<StudentResults />} />
-        <Route path="/student/profile" element={<StudentProfile />} />
-        <Route path="/student/about" element={<StudentAbout />} />
-      </Routes>
-    </Router>
+    <AuthProvider>
+      <Router>
+        <Routes>
+          <Route path="/" element={<Entry />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          {/* Admin Pages */}
+          <Route path="/admin/adminDashboard" element={<AdminDashboard />} />
+          <Route path="/admin/resources" element={<Resources />} />
+          <Route path="/admin/exams" element={<Exams />} />
+          <Route path="/admin/questions" element={<QuestionsModeration />} />
+          <Route path="/admin/students" element={<Students />} />
+          {/* Student Pages */}
+          <Route path="/student/studentDashboard" element={<StudentDashboard />} />
+          <Route path="/student/content" element={<Content />} />
+          <Route path="/student/exams" element={<StudentExams />} />
+          <Route path="/student/blogs" element={<StudentBlogs />} />
+          <Route path="/student/results" element={<StudentResults />} />
+          <Route path="/student/profile" element={<StudentProfile />} />
+          <Route path="/student/about" element={<StudentAbout />} />
+        </Routes>
+      </Router>
+    </AuthProvider>
   );
 }
